@@ -51,7 +51,7 @@
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--azul-claro);
-  color: var(--azul);
+  color: var(--azul-hover); /* antes var(--azul) (4,09:1): ahora 5,41:1, cumple AA */
   font-size: 13px;
   font-weight: 600;
 }
