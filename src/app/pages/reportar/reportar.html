@@ -113,21 +113,32 @@
       <section class="optional">
         <h2 class="optional-title">Información adicional <span class="opt">(opcional)</span></h2>
         <div class="optional-grid">
+          <div>
+            <!-- Botones rápidos: muchas personas reportan después de lo ocurrido -->
+            <span class="field-label" id="titulo-cuando">¿Cuándo pasó?</span>
+            <div class="when-chips" role="group" aria-labelledby="titulo-cuando">
+              @for (o of opcionesCuando; track o.id) {
+                <button type="button" class="chip" [class.active]="cuando() === o.id"
+                  [attr.aria-pressed]="cuando() === o.id" (click)="marcarCuando(o.id)">{{ o.nombre }}</button>
+              }
+            </div>
           <div class="two-fields">
             <div>
               <label class="field-label" for="fecha">Fecha</label>
               <div class="input-icon">
                 <app-icon name="calendar" [size]="18" />
-                <input id="fecha" class="input" type="date" [(ngModel)]="fecha" />
+                <input id="fecha" class="input" type="date" [(ngModel)]="fecha" (ngModelChange)="cuando.set(null)" />
               </div>
             </div>
             <div>
               <label class="field-label" for="hora">Hora</label>
               <div class="input-icon">
                 <app-icon name="clock" [size]="18" />
-                <input id="hora" class="input" type="time" [(ngModel)]="hora" />
+                <input id="hora" class="input" type="time" [(ngModel)]="hora" (ngModelChange)="cuando.set(null)" />
               </div>
             </div>
+          </div>
+            <p class="hint">Si no recuerdas la hora exacta, puedes dejarla en blanco.</p>
           </div>
 
           <div>
@@ -152,6 +163,17 @@
             }
           </div>
         </div>
+      </section>
+
+      <!-- Privacidad: opción de no mostrar el nombre -->
+      <section class="privacy">
+        <label class="privacy-check">
+          <input type="checkbox" [(ngModel)]="anonimo" />
+          <span class="privacy-text">
+            <strong><app-icon name="shield-check" [size]="18" /> Reportar de forma anónima</strong>
+            <small>Tu nombre no aparecerá en el reporte. Solo tú lo verás en «Mis reportes».</small>
+          </span>
+        </label>
       </section>
 
       <div class="form-footer">
@@ -205,6 +227,19 @@
             }
             @if (hora()) {
               <span>· {{ hora() }}</span>
+            }
+          </p>
+        </section>
+
+        <section class="review-item">
+          <div class="review-label">Quién reporta
+            <button type="button" class="link-btn" (click)="volverAEditar()">Editar</button></div>
+          <p class="review-row">
+            <app-icon [name]="anonimo() ? 'shield-check' : 'user'" [size]="18" />
+            @if (anonimo()) {
+              <strong>Anónimo</strong> <span class="muted">(tu nombre no aparecerá)</span>
+            } @else {
+              <strong>{{ nombreUsuario() }}</strong>
             }
           </p>
         </section>

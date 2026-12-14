@@ -83,9 +83,10 @@
 
       <dl class="detail-list">
         <div><dt>Estado</dt><dd><span class="badge" [class]="claseEstado[r.estado]">{{ r.estado }}</span></dd></div>
-        <div><dt>Fecha y hora</dt><dd>{{ r.fecha }} · {{ r.hora }}</dd></div>
+        <div><dt>Fecha y hora</dt><dd>{{ r.fecha }}@if (r.hora) { · {{ r.hora }} }</dd></div>
         <div><dt>Ubicación aproximada</dt><dd>{{ r.ubicacion }}</dd></div>
         <div><dt>Comunidad</dt><dd>Abdón Calderón, Portoviejo</dd></div>
+        <div><dt>Quién reporta</dt><dd>{{ r.anonimo ? 'Anónimo' : r.usuario }}</dd></div>
         <div><dt>Creado</dt><dd>{{ r.creado.toLocaleString('es-EC', { dateStyle: 'short', timeStyle: 'short' }) }}</dd></div>
       </dl>
 

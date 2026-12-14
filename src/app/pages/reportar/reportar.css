@@ -663,3 +663,78 @@
     min-width: 0;
   }
 }
+
+/* ---------- ¿Cuándo pasó? (botones rápidos) ---------- */
+.when-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--blanco);
+  color: var(--texto);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.chip:hover {
+  border-color: var(--azul);
+}
+
+.chip.active {
+  border-color: var(--azul);
+  background: var(--azul-claro);
+  color: var(--azul-hover);
+}
+
+/* ---------- Reporte anónimo ---------- */
+.privacy {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: #f8fafc;
+}
+
+.privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.privacy-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--azul);
+  flex-shrink: 0;
+}
+
+.privacy-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.privacy-text strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--azul-titulo);
+}
+
+.privacy-text small {
+  font-size: 13.5px;
+  color: var(--texto-suave);
+}
+
+.review-row .muted {
+  color: var(--texto-suave);
+  font-weight: 400;
+}

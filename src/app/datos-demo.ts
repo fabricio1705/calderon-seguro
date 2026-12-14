@@ -20,6 +20,7 @@ export interface ReporteDemo {
   descripcion: string;
   fotos: FotoReporte[];
   usuario: string; // nombre con el que se inició la sesión
+  anonimo?: boolean; // reporte enviado sin mostrar el nombre
   creado: Date; // momento en que se confirmó el reporte
 }
 

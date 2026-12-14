@@ -11,6 +11,7 @@ export interface NuevoReporte {
   ubicacion: string;
   descripcion: string;
   fotos: FotoReporte[];
+  anonimo: boolean; // true: el nombre no se muestra en el reporte
 }
 
 const SIETE_DIAS_MS = 7 * 24 * 60 * 60 * 1000;

@@ -5,6 +5,7 @@ import { Icon } from '../../icon/icon';
 import { AvisoService } from '../../aviso.service';
 import { CATEGORIAS, ReporteDemo } from '../../datos-demo';
 import { ReportesService } from '../../reportes.service';
+import { SesionService } from '../../sesion.service';
 
 interface FotoTemporal {
   nombre: string;
@@ -38,6 +39,21 @@ function fechaHoy(): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+function fechaAyer(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+type Cuando = 'ahora' | 'hoy' | 'ayer';
+
+// Opciones rápidas para indicar cuándo ocurrió el incidente.
+const OPCIONES_CUANDO: { id: Cuando; nombre: string }[] = [
+  { id: 'ahora', nombre: 'Ahora' },
+  { id: 'hoy', nombre: 'Hoy, más temprano' },
+  { id: 'ayer', nombre: 'Ayer' },
+];
+
 function horaActual(): string {
   const d = new Date();
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -52,6 +68,8 @@ function horaActual(): string {
 export class Reportar implements OnDestroy {
   private readonly aviso = inject(AvisoService);
   private readonly reportes = inject(ReportesService);
+  private readonly sesion = inject(SesionService);
+  protected readonly nombreUsuario = this.sesion.nombre;
 
   protected readonly categorias = CATEGORIAS;
 
@@ -66,6 +84,11 @@ export class Reportar implements OnDestroy {
   protected readonly descripcion = signal('');
   protected readonly direccion = signal('');
   protected readonly fotos = signal<FotoTemporal[]>([]);
+  protected readonly anonimo = signal(false);
+
+  // Botón rápido elegido («Ahora» por defecto); se borra si la fecha u hora se editan a mano.
+  protected readonly opcionesCuando = OPCIONES_CUANDO;
+  protected readonly cuando = signal<Cuando | null>('ahora');
 
   protected readonly arrastrando = signal(false);
   protected readonly confirmarCancelar = signal(false);
@@ -115,6 +138,13 @@ export class Reportar implements OnDestroy {
       this.direccion().trim() !== '' ||
       this.fotos().length > 0,
   );
+
+  marcarCuando(opcion: Cuando): void {
+    this.cuando.set(opcion);
+    this.fecha.set(opcion === 'ayer' ? fechaAyer() : fechaHoy());
+    // Si no fue «ahora», la hora se deja en blanco para que la persona la indique si la recuerda.
+    this.hora.set(opcion === 'ahora' ? horaActual() : '');
+  }
 
   usarMiUbicacion(): void {
     // No se solicita GPS: solo se informa que la función llegará más adelante.
@@ -182,6 +212,8 @@ export class Reportar implements OnDestroy {
     this.descripcion.set('');
     this.direccion.set('');
     this.fotos.set([]);
+    this.anonimo.set(false);
+    this.cuando.set('ahora');
     this.intentoRevisar.set(false);
     this.confirmarCancelar.set(false);
   }
@@ -217,6 +249,7 @@ export class Reportar implements OnDestroy {
       ubicacion: this.direccion().trim(),
       descripcion: this.descripcion().trim(),
       fotos: [...this.fotos()],
+      anonimo: this.anonimo(),
     });
     this.reporteGuardado.set(guardado);
     // Las fotos ahora pertenecen al reporte guardado: se vacía el formulario sin liberarlas.
