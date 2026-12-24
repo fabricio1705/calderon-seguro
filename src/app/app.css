@@ -485,6 +485,16 @@
   }
 }
 
+/* ---------- Zoom alto (200 %) o pantallas muy bajas ----------
+   Con poca altura visible, la barra fija tapaba casi un cuarto de la pantalla
+   y ocultaba el campo en el que se estaba escribiendo. Aquí deja de ser fija
+   y se desplaza con la página; en pantallas normales se mantiene fija. */
+@media (max-height: 500px) {
+  .topbar {
+    position: relative;
+  }
+}
+
 @media (max-width: 480px) {
   .profile-name {
     display: none;
